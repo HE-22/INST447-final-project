@@ -32,7 +32,7 @@ for year in range(2000, 2026):
         df.columns = ["date", "home_away", "opponent", "result", "score", "location"]
 
         # only keep rows that are actual games (W or L)
-        df = df[df["result"] == "W"].append(df[df["result"] == "L"])
+        df = df[(df["result"] == "W") | (df["result"] == "L")]
         df["season"] = season
 
         all_games.append(df)
